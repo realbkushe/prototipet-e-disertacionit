@@ -1,0 +1,112 @@
+networks:
+  default:
+    name: rxnet
+services:
+  peer.medical.rx:
+    image: hyperledger/fabric-peer:2.5.12
+    hostname: peer.medical.rx
+    environment:
+      CORE_PEER_ID: peer.medical.rx
+      CORE_PEER_LOCALMSPID: MedicalMSP
+      CORE_PEER_MSPCONFIGPATH: /certs/msp
+      CORE_PEER_ADDRESS: peer.medical.rx:7051
+      CORE_PEER_LISTENADDRESS: 0.0.0.0:7051
+      CORE_PEER_CHAINCODEADDRESS: peer.medical.rx:7052
+      CORE_PEER_CHAINCODELISTENADDRESS: 0.0.0.0:7052
+      CORE_PEER_GOSSIP_EXTERNALENDPOINT: peer.medical.rx:7051
+      CORE_PEER_GOSSIP_BOOTSTRAP: peer.medical.rx:7051
+      CORE_PEER_TLS_ENABLED: "true"
+      CORE_PEER_TLS_CERT_FILE: /certs/tls/server.crt
+      CORE_PEER_TLS_KEY_FILE: /certs/tls/server.key
+      CORE_PEER_TLS_ROOTCERT_FILE: /certs/tls/ca.crt
+      CORE_VM_ENDPOINT: unix:///host/var/run/docker.sock
+      CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE: rxnet
+    command: peer node start
+    ports: ["127.0.0.1:7051:7051"]
+    volumes:
+      - ../runtime/medical/peer:/certs:ro
+      - ../runtime/medical/ledger:/var/hyperledger/production
+      - /var/run/docker.sock:/host/var/run/docker.sock
+  peer.pharmacy.rx:
+    image: hyperledger/fabric-peer:2.5.12
+    hostname: peer.pharmacy.rx
+    environment:
+      CORE_PEER_ID: peer.pharmacy.rx
+      CORE_PEER_LOCALMSPID: PharmacyMSP
+      CORE_PEER_MSPCONFIGPATH: /certs/msp
+      CORE_PEER_ADDRESS: peer.pharmacy.rx:7051
+      CORE_PEER_LISTENADDRESS: 0.0.0.0:7051
+      CORE_PEER_CHAINCODEADDRESS: peer.pharmacy.rx:7052
+      CORE_PEER_CHAINCODELISTENADDRESS: 0.0.0.0:7052
+      CORE_PEER_GOSSIP_EXTERNALENDPOINT: peer.pharmacy.rx:7051
+      CORE_PEER_GOSSIP_BOOTSTRAP: peer.pharmacy.rx:7051
+      CORE_PEER_TLS_ENABLED: "true"
+      CORE_PEER_TLS_CERT_FILE: /certs/tls/server.crt
+      CORE_PEER_TLS_KEY_FILE: /certs/tls/server.key
+      CORE_PEER_TLS_ROOTCERT_FILE: /certs/tls/ca.crt
+      CORE_VM_ENDPOINT: unix:///host/var/run/docker.sock
+      CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE: rxnet
+    command: peer node start
+    ports: ["127.0.0.1:8051:7051"]
+    volumes:
+      - ../runtime/pharmacy/peer:/certs:ro
+      - ../runtime/pharmacy/ledger:/var/hyperledger/production
+      - /var/run/docker.sock:/host/var/run/docker.sock
+  peer.depot.rx:
+    image: hyperledger/fabric-peer:2.5.12
+    hostname: peer.depot.rx
+    environment:
+      CORE_PEER_ID: peer.depot.rx
+      CORE_PEER_LOCALMSPID: DepotMSP
+      CORE_PEER_MSPCONFIGPATH: /certs/msp
+      CORE_PEER_ADDRESS: peer.depot.rx:7051
+      CORE_PEER_LISTENADDRESS: 0.0.0.0:7051
+      CORE_PEER_CHAINCODEADDRESS: peer.depot.rx:7052
+      CORE_PEER_CHAINCODELISTENADDRESS: 0.0.0.0:7052
+      CORE_PEER_GOSSIP_EXTERNALENDPOINT: peer.depot.rx:7051
+      CORE_PEER_GOSSIP_BOOTSTRAP: peer.depot.rx:7051
+      CORE_PEER_TLS_ENABLED: "true"
+      CORE_PEER_TLS_CERT_FILE: /certs/tls/server.crt
+      CORE_PEER_TLS_KEY_FILE: /certs/tls/server.key
+      CORE_PEER_TLS_ROOTCERT_FILE: /certs/tls/ca.crt
+      CORE_VM_ENDPOINT: unix:///host/var/run/docker.sock
+      CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE: rxnet
+    command: peer node start
+    ports: ["127.0.0.1:9051:7051"]
+    volumes:
+      - ../runtime/depot/peer:/certs:ro
+      - ../runtime/depot/ledger:/var/hyperledger/production
+      - /var/run/docker.sock:/host/var/run/docker.sock
+  peer.central.rx:
+    image: hyperledger/fabric-peer:2.5.12
+    hostname: peer.central.rx
+    environment:
+      CORE_PEER_ID: peer.central.rx
+      CORE_PEER_LOCALMSPID: CentralMSP
+      CORE_PEER_MSPCONFIGPATH: /certs/msp
+      CORE_PEER_ADDRESS: peer.central.rx:7051
+      CORE_PEER_LISTENADDRESS: 0.0.0.0:7051
+      CORE_PEER_CHAINCODEADDRESS: peer.central.rx:7052
+      CORE_PEER_CHAINCODELISTENADDRESS: 0.0.0.0:7052
+      CORE_PEER_GOSSIP_EXTERNALENDPOINT: peer.central.rx:7051
+      CORE_PEER_GOSSIP_BOOTSTRAP: peer.central.rx:7051
+      CORE_PEER_TLS_ENABLED: "true"
+      CORE_PEER_TLS_CERT_FILE: /certs/tls/server.crt
+      CORE_PEER_TLS_KEY_FILE: /certs/tls/server.key
+      CORE_PEER_TLS_ROOTCERT_FILE: /certs/tls/ca.crt
+      CORE_VM_ENDPOINT: unix:///host/var/run/docker.sock
+      CORE_VM_DOCKER_HOSTCONFIG_NETWORKMODE: rxnet
+    command: peer node start
+    ports: ["127.0.0.1:10051:7051"]
+    volumes:
+      - ../runtime/central/peer:/certs:ro
+      - ../runtime/central/ledger:/var/hyperledger/production
+      - /var/run/docker.sock:/host/var/run/docker.sock
+  tools:
+    image: hyperledger/fabric-tools:2.5.12
+    profiles: ["tools"]
+    working_dir: /work
+    volumes:
+      - ..:/work
+      - ../../chaincode/eprescription:/source:ro
+    entrypoint: ["bash"]

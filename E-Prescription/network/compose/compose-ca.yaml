@@ -1,0 +1,73 @@
+networks:
+  default:
+    name: rxnet
+services:
+  ca.medical.rx:
+    image: hyperledger/fabric-ca:1.5.15
+    environment:
+      FABRIC_CA_HOME: /etc/hyperledger/fabric-ca-server
+      FABRIC_CA_SERVER_CA_NAME: ca.medical.rx
+      FABRIC_CA_SERVER_CA_CERTFILE: ca-cert.pem
+      FABRIC_CA_SERVER_CSR_CN: ca.medical.rx
+      FABRIC_CA_SERVER_CSR_HOSTS: ca.medical.rx,localhost
+      FABRIC_CA_SERVER_TLS_ENABLED: "true"
+    command: fabric-ca-server start -b registrar:${BOOTSTRAP:?}
+    volumes:
+      - ../runtime/ca/medical:/etc/hyperledger/fabric-ca-server
+  ca.pharmacy.rx:
+    image: hyperledger/fabric-ca:1.5.15
+    environment:
+      FABRIC_CA_HOME: /etc/hyperledger/fabric-ca-server
+      FABRIC_CA_SERVER_CA_NAME: ca.pharmacy.rx
+      FABRIC_CA_SERVER_CA_CERTFILE: ca-cert.pem
+      FABRIC_CA_SERVER_CSR_CN: ca.pharmacy.rx
+      FABRIC_CA_SERVER_CSR_HOSTS: ca.pharmacy.rx,localhost
+      FABRIC_CA_SERVER_TLS_ENABLED: "true"
+    command: fabric-ca-server start -b registrar:${BOOTSTRAP:?}
+    volumes:
+      - ../runtime/ca/pharmacy:/etc/hyperledger/fabric-ca-server
+  ca.depot.rx:
+    image: hyperledger/fabric-ca:1.5.15
+    environment:
+      FABRIC_CA_HOME: /etc/hyperledger/fabric-ca-server
+      FABRIC_CA_SERVER_CA_NAME: ca.depot.rx
+      FABRIC_CA_SERVER_CA_CERTFILE: ca-cert.pem
+      FABRIC_CA_SERVER_CSR_CN: ca.depot.rx
+      FABRIC_CA_SERVER_CSR_HOSTS: ca.depot.rx,localhost
+      FABRIC_CA_SERVER_TLS_ENABLED: "true"
+    command: fabric-ca-server start -b registrar:${BOOTSTRAP:?}
+    volumes:
+      - ../runtime/ca/depot:/etc/hyperledger/fabric-ca-server
+  ca.central.rx:
+    image: hyperledger/fabric-ca:1.5.15
+    environment:
+      FABRIC_CA_HOME: /etc/hyperledger/fabric-ca-server
+      FABRIC_CA_SERVER_CA_NAME: ca.central.rx
+      FABRIC_CA_SERVER_CA_CERTFILE: ca-cert.pem
+      FABRIC_CA_SERVER_CSR_CN: ca.central.rx
+      FABRIC_CA_SERVER_CSR_HOSTS: ca.central.rx,localhost
+      FABRIC_CA_SERVER_TLS_ENABLED: "true"
+    command: fabric-ca-server start -b registrar:${BOOTSTRAP:?}
+    volumes:
+      - ../runtime/ca/central:/etc/hyperledger/fabric-ca-server
+  ca.orderer.rx:
+    image: hyperledger/fabric-ca:1.5.15
+    environment:
+      FABRIC_CA_HOME: /etc/hyperledger/fabric-ca-server
+      FABRIC_CA_SERVER_CA_NAME: ca.orderer.rx
+      FABRIC_CA_SERVER_CA_CERTFILE: ca-cert.pem
+      FABRIC_CA_SERVER_CSR_CN: ca.orderer.rx
+      FABRIC_CA_SERVER_CSR_HOSTS: ca.orderer.rx,localhost
+      FABRIC_CA_SERVER_TLS_ENABLED: "true"
+    command: fabric-ca-server start -b registrar:${BOOTSTRAP:?}
+    volumes:
+      - ../runtime/ca/orderer:/etc/hyperledger/fabric-ca-server
+  enrollment:
+    image: hyperledger/fabric-ca:1.5.15
+    working_dir: /work
+    environment:
+      BOOTSTRAP: ${BOOTSTRAP:?}
+    volumes:
+      - ..:/work
+    entrypoint: ["bash","scripts/enrollOrganizations.sh"]
+    profiles: ["tools"]

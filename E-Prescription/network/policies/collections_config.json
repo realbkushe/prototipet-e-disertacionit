@@ -1,0 +1,26 @@
+[
+  {
+    "name": "collectionPrescriptionDetails",
+    "policy": "OR('MedicalMSP.member', 'PharmacyMSP.member')",
+    "requiredPeerCount": 0,
+    "maxPeerCount": 1,
+    "blockToLive": 0,
+    "memberOnlyRead": true,
+    "memberOnlyWrite": true,
+    "endorsementPolicy": {
+      "signaturePolicy": "AND('MedicalMSP.peer','PharmacyMSP.peer')"
+    }
+  },
+  {
+    "name": "collectionSupplyRequests",
+    "policy": "OR('PharmacyMSP.member', 'DepotMSP.member')",
+    "requiredPeerCount": 0,
+    "maxPeerCount": 1,
+    "blockToLive": 0,
+    "memberOnlyRead": true,
+    "memberOnlyWrite": true,
+    "endorsementPolicy": {
+      "signaturePolicy": "AND('PharmacyMSP.peer','DepotMSP.peer')"
+    }
+  }
+]

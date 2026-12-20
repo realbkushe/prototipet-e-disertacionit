@@ -1,0 +1,1 @@
+OutOf(2, 'MedicalMSP.peer', 'PharmacyMSP.peer', 'DepotMSP.peer', 'CentralMSP.peer')

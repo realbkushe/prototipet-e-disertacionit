@@ -1,0 +1,70 @@
+networks:
+  default:
+    name: rxnet
+services:
+  orderer1.rx:
+    image: hyperledger/fabric-orderer:2.5.12
+    hostname: orderer1.rx
+    environment:
+      ORDERER_GENERAL_LISTENADDRESS: 0.0.0.0
+      ORDERER_GENERAL_LISTENPORT: 7050
+      ORDERER_GENERAL_LOCALMSPID: OrdererMSP
+      ORDERER_GENERAL_LOCALMSPDIR: /certs/msp
+      ORDERER_GENERAL_BOOTSTRAPMETHOD: none
+      ORDERER_CHANNELPARTICIPATION_ENABLED: "true"
+      ORDERER_GENERAL_TLS_ENABLED: "true"
+      ORDERER_GENERAL_TLS_PRIVATEKEY: /certs/tls/server.key
+      ORDERER_GENERAL_TLS_CERTIFICATE: /certs/tls/server.crt
+      ORDERER_GENERAL_TLS_ROOTCAS: "[/certs/tls/ca.crt]"
+      ORDERER_ADMIN_LISTENADDRESS: 0.0.0.0:7053
+      ORDERER_ADMIN_TLS_ENABLED: "true"
+      ORDERER_ADMIN_TLS_CERTIFICATE: /certs/tls/server.crt
+      ORDERER_ADMIN_TLS_PRIVATEKEY: /certs/tls/server.key
+      ORDERER_ADMIN_TLS_CLIENTROOTCAS: "[/certs/tls/ca.crt]"
+    volumes:
+      - ../runtime/orderer/node1:/certs:ro
+      - ../runtime/orderer/ledger1:/var/hyperledger/production/orderer
+  orderer2.rx:
+    image: hyperledger/fabric-orderer:2.5.12
+    hostname: orderer2.rx
+    environment:
+      ORDERER_GENERAL_LISTENADDRESS: 0.0.0.0
+      ORDERER_GENERAL_LISTENPORT: 7050
+      ORDERER_GENERAL_LOCALMSPID: OrdererMSP
+      ORDERER_GENERAL_LOCALMSPDIR: /certs/msp
+      ORDERER_GENERAL_BOOTSTRAPMETHOD: none
+      ORDERER_CHANNELPARTICIPATION_ENABLED: "true"
+      ORDERER_GENERAL_TLS_ENABLED: "true"
+      ORDERER_GENERAL_TLS_PRIVATEKEY: /certs/tls/server.key
+      ORDERER_GENERAL_TLS_CERTIFICATE: /certs/tls/server.crt
+      ORDERER_GENERAL_TLS_ROOTCAS: "[/certs/tls/ca.crt]"
+      ORDERER_ADMIN_LISTENADDRESS: 0.0.0.0:7053
+      ORDERER_ADMIN_TLS_ENABLED: "true"
+      ORDERER_ADMIN_TLS_CERTIFICATE: /certs/tls/server.crt
+      ORDERER_ADMIN_TLS_PRIVATEKEY: /certs/tls/server.key
+      ORDERER_ADMIN_TLS_CLIENTROOTCAS: "[/certs/tls/ca.crt]"
+    volumes:
+      - ../runtime/orderer/node2:/certs:ro
+      - ../runtime/orderer/ledger2:/var/hyperledger/production/orderer
+  orderer3.rx:
+    image: hyperledger/fabric-orderer:2.5.12
+    hostname: orderer3.rx
+    environment:
+      ORDERER_GENERAL_LISTENADDRESS: 0.0.0.0
+      ORDERER_GENERAL_LISTENPORT: 7050
+      ORDERER_GENERAL_LOCALMSPID: OrdererMSP
+      ORDERER_GENERAL_LOCALMSPDIR: /certs/msp
+      ORDERER_GENERAL_BOOTSTRAPMETHOD: none
+      ORDERER_CHANNELPARTICIPATION_ENABLED: "true"
+      ORDERER_GENERAL_TLS_ENABLED: "true"
+      ORDERER_GENERAL_TLS_PRIVATEKEY: /certs/tls/server.key
+      ORDERER_GENERAL_TLS_CERTIFICATE: /certs/tls/server.crt
+      ORDERER_GENERAL_TLS_ROOTCAS: "[/certs/tls/ca.crt]"
+      ORDERER_ADMIN_LISTENADDRESS: 0.0.0.0:7053
+      ORDERER_ADMIN_TLS_ENABLED: "true"
+      ORDERER_ADMIN_TLS_CERTIFICATE: /certs/tls/server.crt
+      ORDERER_ADMIN_TLS_PRIVATEKEY: /certs/tls/server.key
+      ORDERER_ADMIN_TLS_CLIENTROOTCAS: "[/certs/tls/ca.crt]"
+    volumes:
+      - ../runtime/orderer/node3:/certs:ro
+      - ../runtime/orderer/ledger3:/var/hyperledger/production/orderer

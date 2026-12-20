@@ -1,0 +1,292 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f8fb;
+  color: #183241;
+  font:
+    15px Arial,
+    sans-serif;
+  --side: clamp(210px, 17vw, 270px);
+}
+aside {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--side);
+  padding: 24px 18px;
+  background: #203747;
+  color: white;
+  overflow: auto;
+}
+aside b {
+  background: #83aebb;
+  padding: 8px;
+  border-radius: 7px;
+  float: left;
+  margin: 0 10px 0 0;
+}
+aside small,
+footer {
+  color: #c9e4ea;
+  font-size: 12px;
+}
+h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.role {
+  padding: 16px;
+  background: #304957;
+  color: #cce2e9;
+  border-radius: 10px;
+  margin: 25px 0;
+  font-size: 11px;
+}
+.role strong {
+  display: block;
+  font-size: 18px;
+  margin: 8px 0;
+  color: white;
+}
+a {
+  display: block;
+  text-decoration: none;
+  color: #eff8fa;
+  padding: 13px 8px;
+  font-size: 14px;
+}
+a:hover,
+a.active {
+  background: #365b6a;
+  border-radius: 6px;
+}
+footer {
+  margin-top: 54px;
+  border-top: 1px solid #446778;
+  padding-top: 15px;
+}
+main {
+  margin-left: var(--side);
+  padding: 25px 2.6vw;
+}
+header,
+.row,
+.bar,
+form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+header,
+.row {
+  justify-content: space-between;
+}
+header {
+  margin-bottom: 24px;
+}
+h1 {
+  font-size: 25px;
+  margin: 0 0 5px;
+}
+small {
+  color: #577080;
+}
+button {
+  padding: 11px 18px;
+  border-radius: 6px;
+  border: none;
+  background: #2c6278;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.light {
+  background: #e5eef1;
+  color: #244655;
+}
+#identity {
+  background: white;
+  color: #244655;
+  border: 1px solid #d9e6ec;
+}
+section,
+dialog {
+  padding: 20px;
+  background: white;
+  box-shadow: 0 3px 9px #2947680d;
+  border: 1px solid #d8e4ea;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+input,
+select,
+textarea {
+  border: 1px solid #c8d8e1;
+  border-radius: 6px;
+  padding: 11px;
+  font: inherit;
+  flex: 1;
+  min-width: 110px;
+  max-width: 100%;
+}
+#content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  gap: 16px;
+}
+h3 {
+  margin: 0;
+  font-size: 17px;
+}
+hr {
+  border: none;
+  border-bottom: 1px solid #dfe9ef;
+  margin: 18px 0;
+}
+.tile {
+  background: #f6f9fa;
+  border: 1px solid #e2edf2;
+  padding: 10px;
+  border-radius: 7px;
+  flex: 1;
+  font-size: 13px;
+}
+.tile strong {
+  display: block;
+  margin-top: 6px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 13px;
+}
+td,
+th {
+  text-align: left;
+  padding: 10px 5px;
+  border-bottom: 1px solid #e5edef;
+}
+th {
+  background: #f2f7f8;
+}
+.bar {
+  justify-content: flex-end;
+}
+mark {
+  font-size: 12px;
+  border-radius: 12px;
+  padding: 6px 11px;
+  color: #285944;
+  background: #dff4e7;
+}
+.check {
+  margin: 14px 0;
+  font-weight: bold;
+  font-size: 14px;
+}
+.check i {
+  display: inline-block;
+  background: #eef4f6;
+  color: #647e89;
+  border-radius: 50%;
+  width: 22px;
+  text-align: center;
+  font-style: normal;
+  line-height: 22px;
+  margin-right: 9px;
+}
+.check.ok i {
+  background: #38856e;
+  color: white;
+}
+.check small {
+  display: block;
+  margin-left: 32px;
+  font-weight: 400;
+}
+pre,
+p,
+section {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+pre {
+  font: 14px/1.65 Arial;
+}
+form label {
+  display: grid;
+  gap: 5px;
+}
+.full {
+  grid-column: 1/-1;
+}
+dialog {
+  margin: auto;
+  max-width: 410px;
+}
+dialog::backdrop {
+  background: #18324155;
+}
+.receipt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.receipt h3 {
+  background: #203747;
+  color: white;
+  padding: 14px;
+}
+@media (max-width: 900px) {
+  aside {
+    position: static;
+    width: auto;
+  }
+  .role,
+  footer,
+  aside small {
+    display: none;
+  }
+  nav {
+    display: flex;
+    overflow: auto;
+  }
+  nav a {
+    white-space: nowrap;
+  }
+  main {
+    margin: 0;
+  }
+  #content,
+  .receipt {
+    grid-template-columns: 1fr;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+.drug {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 8px 0;
+}
+#drugs {
+  width: 100%;
+}
+aside a.active {
+  font-weight: 600;
+}
+
+.localBadge{padding:8px 12px;background:#fff2be;color:#715400;border-radius:5px;font-size:12px;margin:0 0 12px}aside select{width:100%;margin-bottom:12px;background:#304957;color:white}#supplyDrugs{width:100%}

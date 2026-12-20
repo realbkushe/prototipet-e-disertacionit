@@ -1,0 +1,21 @@
+{
+  "name": "e-prescription",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node integration/server.js",
+    "setup": "node integration/setup.js",
+    "network:up": "bash network/scripts/startNetwork.sh",
+    "network:down": "bash network/scripts/stopNetwork.sh",
+    "doctor:add": "bash network/scripts/addDoctor.sh",
+    "pharmacist:add": "bash network/scripts/addParticipant.sh pharmacist",
+    "local": "node integration/local/start.js"
+  },
+  "dependencies": {
+    "@hyperledger/fabric-gateway": "1.13.0",
+    "@grpc/grpc-js": "1.14.7",
+    "express": "5.1.0",
+    "dotenv": "16.6.1"
+  }
+}

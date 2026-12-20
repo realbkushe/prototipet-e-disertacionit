@@ -1,0 +1,94 @@
+Organizations:
+  - &medical
+    Name: MedicalMSP
+    ID: MedicalMSP
+    MSPDir: /work/runtime/medical/msp
+    Policies:
+      Readers: {Type: Signature, Rule: "OR('MedicalMSP.member')"}
+      Writers: {Type: Signature, Rule: "OR('MedicalMSP.member')"}
+      Admins: {Type: Signature, Rule: "OR('MedicalMSP.admin')"}
+      Endorsement: {Type: Signature, Rule: "OR('MedicalMSP.peer')"}
+    AnchorPeers:
+      - {Host: peer.medical.rx, Port: 7051}
+  - &pharmacy
+    Name: PharmacyMSP
+    ID: PharmacyMSP
+    MSPDir: /work/runtime/pharmacy/msp
+    Policies:
+      Readers: {Type: Signature, Rule: "OR('PharmacyMSP.member')"}
+      Writers: {Type: Signature, Rule: "OR('PharmacyMSP.member')"}
+      Admins: {Type: Signature, Rule: "OR('PharmacyMSP.admin')"}
+      Endorsement: {Type: Signature, Rule: "OR('PharmacyMSP.peer')"}
+    AnchorPeers:
+      - {Host: peer.pharmacy.rx, Port: 7051}
+  - &depot
+    Name: DepotMSP
+    ID: DepotMSP
+    MSPDir: /work/runtime/depot/msp
+    Policies:
+      Readers: {Type: Signature, Rule: "OR('DepotMSP.member')"}
+      Writers: {Type: Signature, Rule: "OR('DepotMSP.member')"}
+      Admins: {Type: Signature, Rule: "OR('DepotMSP.admin')"}
+      Endorsement: {Type: Signature, Rule: "OR('DepotMSP.peer')"}
+    AnchorPeers:
+      - {Host: peer.depot.rx, Port: 7051}
+  - &central
+    Name: CentralMSP
+    ID: CentralMSP
+    MSPDir: /work/runtime/central/msp
+    Policies:
+      Readers: {Type: Signature, Rule: "OR('CentralMSP.member')"}
+      Writers: {Type: Signature, Rule: "OR('CentralMSP.member')"}
+      Admins: {Type: Signature, Rule: "OR('CentralMSP.admin')"}
+      Endorsement: {Type: Signature, Rule: "OR('CentralMSP.peer')"}
+    AnchorPeers:
+      - {Host: peer.central.rx, Port: 7051}
+  - &orderer
+    Name: OrdererMSP
+    ID: OrdererMSP
+    MSPDir: /work/runtime/orderer/msp
+    Policies:
+      Readers: {Type: Signature, Rule: "OR('OrdererMSP.member')"}
+      Writers: {Type: Signature, Rule: "OR('OrdererMSP.member')"}
+      Admins: {Type: Signature, Rule: "OR('OrdererMSP.admin')"}
+    OrdererEndpoints: ["orderer1.rx:7050","orderer2.rx:7050","orderer3.rx:7050"]
+Profiles:
+  Prescription:
+    Capabilities: {V2_0: true}
+    Policies: &common
+      Readers: {Type: ImplicitMeta, Rule: "ANY Readers"}
+      Writers: {Type: ImplicitMeta, Rule: "ANY Writers"}
+      Admins: {Type: ImplicitMeta, Rule: "MAJORITY Admins"}
+    Orderer:
+      OrdererType: etcdraft
+      EtcdRaft:
+        Consenters:
+          - Host: orderer1.rx
+            Port: 7050
+            ClientTLSCert: /work/runtime/orderer/node1/tls/server.crt
+            ServerTLSCert: /work/runtime/orderer/node1/tls/server.crt
+          - Host: orderer2.rx
+            Port: 7050
+            ClientTLSCert: /work/runtime/orderer/node2/tls/server.crt
+            ServerTLSCert: /work/runtime/orderer/node2/tls/server.crt
+          - Host: orderer3.rx
+            Port: 7050
+            ClientTLSCert: /work/runtime/orderer/node3/tls/server.crt
+            ServerTLSCert: /work/runtime/orderer/node3/tls/server.crt
+      BatchTimeout: 2s
+      BatchSize:
+        MaxMessageCount: 10
+        AbsoluteMaxBytes: 99 MB
+        PreferredMaxBytes: 512 KB
+      Organizations: [*orderer]
+      Policies:
+        <<: *common
+        BlockValidation: {Type: ImplicitMeta, Rule: "ANY Writers"}
+      Capabilities: {V2_0: true}
+    Application:
+      Organizations: [*medical, *pharmacy, *depot, *central]
+      Policies:
+        <<: *common
+        LifecycleEndorsement: {Type: ImplicitMeta, Rule: "MAJORITY Endorsement"}
+        Endorsement: {Type: ImplicitMeta, Rule: "MAJORITY Endorsement"}
+      Capabilities: {V2_0: true}

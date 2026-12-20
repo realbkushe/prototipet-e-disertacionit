@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="sq">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Receta elektronike</title
+  ><link rel="stylesheet" href="/css/styles.css" />
+  <aside>
+    <h2><b>Rx</b> Receta<br />elektronike</h2>
+    <small>Regjistër i përbashkët<br />i autorizuar</small>
+    <div class="role">
+      ROLI AKTIV<strong id="role">Farmacist</strong><span id="org">PharmacyMSP</span>
+    </div>
+    <nav>
+      <a href="/pharmacy/prescriptions.html">✓　Verifikimi i recetës</a
+      ><a href="/pharmacy/supply-requests.html">▣　Kërkesat e furnizimit</a
+      ><a href="/pharmacy/history.html">◷　Historiku</a
+      ><a href="/doctor/create-prescription.html">＋　Recetë e re</a
+      ><a href="/doctor/prescriptions.html">▤　Recetat</a
+      ><a href="/depot/supply-requests.html">▦　Depoja</a
+      ><a href="/administration/drugs.html">▤　Barnat</a
+      ><a href="/administration/directives.html">☷　Direktivat</a
+      ><a href="/audit/history.html">◷　Auditimi</a>
+    </nav>
+    <footer>Fabric Gateway<br />prescriptionchannel / eprescription</footer>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <h1></h1>
+        <small id="subtitle">Gjendja e recetës lexohet nga regjistri i përbashkët.</small>
+      </div>
+      <button id="identity">Lidh identitetin</button>
+    </header>
+    <div id="tools"></div>
+    <p id="message" role="status"></p>
+    <div id="content"></div>
+  </main>
+  <dialog>
+    <form id="login">
+      <h3>Identiteti institucional</h3>
+      <input
+        type="password"
+        name="token"
+        autocomplete="off"
+        placeholder="Kodi i aksesit"
+        required
+      /><button>Hyr</button><button type="button" class="light" id="logout">Shkëputu</button>
+    </form>
+  </dialog>
+  <script type="module" src="/js/app.js"></script>
+</html>
