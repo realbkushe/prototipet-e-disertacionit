@@ -1,0 +1,17 @@
+{
+  "name": "prototype-workspace",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "local": "node local/start.js",
+    "local:ad": "node local/start.js ad",
+    "local:bt": "node local/start.js bt",
+    "setup": "node local/install.js",
+    "local:re": "node E-Prescription/integration/local/start.js",
+    "verify:local": "node local/verify.js"
+  },
+  "dependencies": {
+    "ganache": "7.9.2"
+  }
+}
