@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="sq">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>AL-Delivery</title
+  ><link rel="stylesheet" href="css/styles.css" />
+  <header>
+    <div>
+      <h1>AL-Delivery</h1>
+      <small>Administrimi i transferimeve dhe i kthimeve të produkteve</small>
+    </div>
+    <button id="wallet">● Lidh portofolin · Sepolia</button>
+  <p id="walletInfo"></p><select id="localRole" hidden aria-label="Llogaria lokale"></select><a class="networkLink" href="network.html">Konfigurimi i rrjetit</a></header>
+  <main>
+    <section>
+      <h2>Operatori qendror</h2>
+      <div class="body">
+        <p>Inventari total dhe sasitë e rezervuara</p>
+        <div id="stock"></div>
+      </div>
+    </section>
+    <section>
+      <h2>Krijimi i kërkesës</h2>
+      <form id="open">
+        <label
+          >Drejtimi i veprimit<select id="direction">
+            <option value="transfer">Transferim drejt biznesit</option>
+            <option value="return">Kthim drejt operatorit</option>
+          </select></label
+        ><label>Pala marrëse<select id="to" required></select></label
+        ><label>Produkti<select id="product" required></select></label
+        ><label>Sasia<input type="number" min="1" step="1" id="qty" required /></label
+        ><label class="wide"
+          >Gjendja në inventar e dërguesit<output id="available"
+            >Lidhni portofolin për të lexuar inventarin</output
+          ></label
+        ><button>Krijo kërkesën</button>
+      </form>
+    </section>
+    <section>
+      <h2>Vendimi i palës marrëse</h2>
+      <div class="body">
+        <div class="yellow">
+          <select id="pending"></select>
+          <p id="detail">Nuk ka kërkesa në pritje.</p>
+          <input id="reason" placeholder="Arsyeja e refuzimit" />
+          <p>
+            <button id="confirm">Konfirmo</button> <button class="red" id="reject">Refuzo</button>
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="full">
+      <h2 id="businessHeading">Bizneset dhe inventarët</h2>
+      <div class="business-tools" id="businessFilters" hidden>
+        <label>Kërko biznes<input type="search" id="businessSearch" placeholder="Emër, NIPT ose adresë" /></label>
+        <label>Statusi<select id="businessFilter">
+          <option value="all">Të gjitha</option>
+          <option value="active">Aktive</option>
+          <option value="inactive">Joaktive</option>
+        </select></label>
+      </div>
+      <div class="grid" id="businesses"></div>
+      <div class="business-pagination" id="businessPagination" hidden>
+        <button type="button" id="previousBusinesses">Mbrapa</button>
+        <span id="businessPage" role="status"></span>
+        <button type="button" id="nextBusinesses">Përpara</button>
+      </div>
+    </section>
+    <section class="two">
+      <h2>Regjistri i veprimeve</h2>
+      <div class="body">
+        <select id="requests"></select>
+        <button id="inspect" type="button">Kontrollo inventarin dhe historikun</button><output id="inspection"></output><pre id="log">Lidhni portofolin për të konsultuar historikun.</pre>
+      </div>
+    </section>
+    <section>
+      <h2>Evidenca e transaksionit</h2>
+      <div class="body">
+        <output id="result" role="status">Ethereum Sepolia</output
+        ><a id="explorer" target="_blank" rel="noopener"></a>
+        <p>
+          <button id="refresh">Rilexo gjendjen</button>
+          <a href="distribution.html" id="other">Shpërndarja</a>
+        </p>
+      </div>
+    </section>
+    <section class="full" id="admin" hidden>
+      <h2>Paneli i operatorit qendror</h2>
+      <div class="operator-forms">
+        <form id="registerBusiness">
+          <h3 class="wide">Regjistrimi i biznesit</h3>
+          <label class="wide">Adresa publike Ethereum
+            <input id="account" placeholder="0x…" autocomplete="off" required />
+          </label>
+          <label>NIPT-i<input id="businessCode" required /></label>
+          <label>Emri i biznesit<input id="businessName" required /></label>
+          <p class="wide">Përdorni adresën publike të llogarisë me të cilën do të lidhet biznesi në MetaMask.</p>
+          <button class="wide">Regjistro biznesin</button>
+        </form>
+        <form id="businessAccess">
+          <h3 class="wide">Statusi i biznesit</h3>
+          <label class="wide">Biznesi<select id="accessAccount" required></select></label>
+          <label class="wide">Statusi i ri<select id="accessStatus">
+            <option value="active">Aktiv</option>
+            <option value="inactive">Joaktiv</option>
+          </select></label>
+          <button class="wide">Ruaj statusin</button>
+        </form>
+      </div>
+      <details class="catalog-controls">
+        <summary>Katalogu i produkteve dhe inventari fillestar</summary>
+        <form id="manage">
+          <label>Veprimi<select id="task">
+            <option value="product">Regjistro produkt</option>
+            <option value="active">Ndrysho statusin e produktit</option>
+            <option value="init">Vendos inventarin fillestar</option>
+          </select></label>
+          <label data-task="product">Kodi i produktit<input id="code" /></label>
+          <label data-task="product">Emri i produktit<input id="name" /></label>
+          <label data-task="active init">Produkti<select id="inventoryProduct"></select></label>
+          <label data-task="init">Pjesëmarrësi<select id="inventoryAccount"></select></label>
+          <label data-task="init">Sasia fillestare<input type="number" min="0" step="1" id="initial" /></label>
+          <button>Ruaj</button>
+        </form>
+      </details>
+    </section>
+  <section class="full"><h2>Dokumentimi i dorëzimit</h2><div class="body"><p>Zgjidhni një kërkesë të përfunduar dhe dokumentin e dorëzimit. Në regjistër ruhet hash-i i dokumentit.</p><input id="deliveryFile" type="file"><button id="recordEvidence">Regjistro provën</button> <button id="readEvidence">Shfaq provat</button><pre id="evidenceList"></pre></div></section></main>
+  <script src="/ethers.js"></script>
+  <script type="module" src="js/app.js"></script>
+</html>
