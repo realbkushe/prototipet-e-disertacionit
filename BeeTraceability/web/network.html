@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BeeTrace · Konfigurimi</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header><strong>BeeTrace</strong><span>Konfigurimi i rrjetit</span></header>
+    <aside>
+      <a href="index.html">Paneli</a><a href="producer/hives.html">Kosheret dhe autorizimet</a>
+    </aside>
+    <main>
+      <h1>VeChainThor Testnet</h1>
+      <section>
+        <article>
+          <p id="networkStatus"></p>
+          <p>
+            Adresa e përdoruesit lidhet në VeWorld. Adresat e kontratave mund të ruhen në këtë
+            shfletues. Autorizimi i prodhuesit dhe shitësit kryhet nga administratori.
+          </p>
+          <form id="configForm"></form>
+          <p id="feedback"></p>
+        </article>
+      </section>
+    </main>
+    <script src="/ethers.js"></script>
+    <script type="module" src="js/network-settings.js"></script>
+  </body>
+</html>

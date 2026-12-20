@@ -1,0 +1,25 @@
+{
+  "name": "beetraceability",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "node blockchain/deployment/deploy.js",
+    "start": "node processing-integration/server.js",
+    "compile": "node blockchain/deployment/compile.js",
+    "setup:network": "node processing-integration/setup.js",
+    "local": "node processing-integration/local.js"
+  },
+  "dependencies": {
+    "@vechain/connex": "^2.3.2",
+    "@vechain/sdk-core": "2.1.0",
+    "@vechain/sdk-network": "2.1.0",
+    "csv-parse": "6.1.0",
+    "dotenv": "16.6.1",
+    "ethers": "6.17.0",
+    "express": "5.1.0",
+    "ganache": "7.9.2",
+    "qrcode": "1.5.4",
+    "solc": "0.8.30"
+  }
+}
